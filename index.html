@@ -178,8 +178,8 @@ footer{padding:30px 20px 60px;text-align:center;font-family:var(--caps);font-siz
 <body class="lock">
 
 <!-- ====== WELCOME ENVELOPE ====== -->
-<div id="welcome"><div class="box" id="wbox">
-  <img data-a="art/welcome-envelope.png" alt="Open your invitation">
+<div id="welcome"><div class="box" id="wbox" role="button" tabindex="0" aria-label="Open your invitation">
+  <img data-a="art/welcome-envelope.webp" alt="">
   <div class="tap">Tap to open</div>
 </div></div>
 <button id="mus" aria-label="Pause music" title="Pause music"><svg viewBox="0 0 14 14"><path id="mi" d="M3 1h3v12H3zM8 1h3v12H8z"/></svg></button>
@@ -189,10 +189,10 @@ footer{padding:30px 20px 60px;text-align:center;font-family:var(--caps);font-siz
 
 <!-- ====== HERO ====== -->
 <section class="hero">
-  <img class="bg" src="art/hero-mandapam.png" fetchpriority="high" decoding="async" alt="">
+  <img class="bg" src="art/hero-mandapam.webp" fetchpriority="high" decoding="async" alt="">
   <div class="txt">
     <div class="eyebrow" id="hero-eyebrow">My Wedding</div>
-    <h1 id="partner-one">Abhijith</h1><div class="weds">weds</div><h1 id="partner-two">Sanyuktha</h1>
+    <h1 id="partner-one">Abhijith</h1><div class="weds">weds</div><h1 id="partner-two">Sayujya</h1>
   </div>
   <div class="scroll">Scroll down</div>
 </section>
@@ -200,7 +200,7 @@ footer{padding:30px 20px 60px;text-align:center;font-family:var(--caps);font-siz
 <!-- ====== INTRO ====== -->
 <section class="intro">
   <h2 class="rv" id="intro-title">With the blessings of our families</h2>
-  <p class="sub rv" id="intro-subtitle">Abhijith &amp; Sanyuktha</p>
+  <p class="sub rv" id="intro-subtitle">Abhijith &amp; Sayujya</p>
   <p class="rv" id="intro-message">To make this blessed occasion more joyful, we cordially invite you with your family.</p>
 </section>
 
@@ -229,7 +229,7 @@ footer{padding:30px 20px 60px;text-align:center;font-family:var(--caps);font-siz
   <div class="eyebrow rv">Mark your calendar</div>
   <h2 class="h2 rv">Save the Date</h2>
   <div class="card" id="scratch">
-    <img class="face" data-a="art/scratch-card.png" alt="">
+    <img class="face" data-a="art/scratch-card.webp" alt="">
     <div class="cover" aria-hidden="true"></div>
     <div class="hint"><b>»</b>Swipe to reveal</div>
     <div class="over">
@@ -258,7 +258,7 @@ Malayalam date: 1202 Dhanu 8</div>
 </section>
 
 <!-- ====== CELEBRATIONS ====== -->
-<img class="garland" src="art/garland.png" loading="lazy" decoding="async" alt="">
+<img class="garland" src="art/garland.webp" loading="lazy" decoding="async" alt="">
 <section class="cel" id="cel">
   <p class="sub rv">You are invited to our</p>
   <h2 class="h2 rv">Celebrations</h2>
@@ -293,7 +293,7 @@ Malayalam date: 1202 Dhanu 8</div>
   <div class="gal-stage">
     <div class="deck" aria-hidden="true"><i class="ph"></i><i class="ph"></i></div>
     <div class="gs" id="gs" tabindex="0" aria-label="Photo gallery"></div>
-    <div class="gseal rv"><img data-a="art/wax-seal.png" alt=""><span id="seal-initials">S A</span></div>
+    <div class="gseal rv"><img data-a="art/wax-seal.webp" alt=""><span id="seal-initials">A S</span></div>
   </div>
 </section>
 <footer id="footer-text">Abhijith &amp; Sayujya · 23 · 12 · 2026</footer>
@@ -308,7 +308,8 @@ let WEDDING=new Date(`${settings.date}T${settings.time}:00+05:30`);
 const EVENTS=[
  ['Wedding Ceremony','wedding','Wednesday, 23 December 2026','Muhurtham: 10:30 AM to 11:00 AM','Vaikom Mahadeva Temple','Vaikom','Vaikom Mahadeva Temple, Vaikom'],
  ['Wedding Reception','reception','Wednesday, 23 December 2026','6:00 PM to 10:30 PM','Rajamakkal Parish Hall,Neendoor','','Rajamakkal Parish Hall,Neendoor']];
-const PHOTOS=['new-photo.png'];
+const PHOTOS=['new-photo.webp'];
+const RECEPTION_MAP='https://maps.app.goo.gl/4wsHiquAZJBshLPk9';
 
 const $=s=>document.querySelector(s),el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h)e.innerHTML=h;return e};
 const lazyVideos=new IntersectionObserver(es=>es.forEach(e=>{
@@ -369,8 +370,11 @@ function applySettings(){
     if(dateNode.refreshScratch)dateNode.refreshScratch();
     receptionEvent.querySelector('.tm').textContent=settings.receptionTime;
     receptionEvent.querySelector('.vn').textContent=settings.receptionVenue;
-    receptionEvent.querySelector('a').href='https://maps.app.goo.gl/4wsHiquAZJBshLPk9'+encodeURIComponent(settings.receptionVenue);
+    receptionEvent.querySelector('a').href=RECEPTION_MAP;
   }
+  const z=x=>x.toISOString().replace(/[-:]|\.\d+/g,'');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Wedding//Invite//EN','BEGIN:VEVENT',`UID:${z(WEDDING)}-wedding@invite`,`DTSTAMP:${z(new Date())}`,`SUMMARY:${settings.one} weds ${settings.two}`,`DTSTART:${z(WEDDING)}`,`DTEND:${z(endDate)}`,`LOCATION:${settings.venue.replace(/,/g,'\\,')}`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  $('#ics').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
   $('#ics').download=`${settings.one}-${settings.two}-wedding.ics`;
 }
 
@@ -392,11 +396,15 @@ function updateMusicButton(){
   mus.title=musicPlaying?'Pause music':'Play music';
   $('#mi').setAttribute('d',musicPlaying?'M3 1h3v12H3zM8 1h3v12H8z':'M3 1l9 6-9 6z');
 }
-w.querySelector('.box').addEventListener('click',()=>{
+const wbox=w.querySelector('.box');
+function openInvite(){
   if(opened)return;opened=true;w.classList.add('play');
   startMusic();
   setTimeout(()=>{w.classList.add('gone');document.body.classList.remove('lock');setTimeout(()=>w.remove(),1300)},900);
-});
+}
+wbox.addEventListener('click',openInvite);
+wbox.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openInvite()}});
+wbox.focus();
 mus.onclick=()=>musicPlaying?stopMusic():startMusic();
 
 /* ---------- scroll reveal ---------- */
@@ -415,13 +423,11 @@ function finish(){if(revealed)return;revealed=true;card.style.setProperty('--p',
 function setProg(p){prog=Math.max(0,Math.min(1,p));card.style.setProperty('--p',prog);if(prog>.92)finish()}
 card.addEventListener('pointerdown',e=>{if(revealed)return;dragX=e.clientX;card.classList.add('drag');card.setPointerCapture(e.pointerId)});
 card.addEventListener('pointermove',e=>{if(dragX===null||revealed)return;setProg((e.clientX-dragX)/card.clientWidth*1.3)});
-card.addEventListener('pointerup',()=>{if(dragX===null)return;dragX=null;if(!revealed)auto(prog)});
+const release=()=>{if(dragX===null)return;dragX=null;if(!revealed)auto(prog)};
+card.addEventListener('pointerup',release);card.addEventListener('pointercancel',release);
 function auto(p){if(revealed)return;card.classList.add('drag');const t0=performance.now(),d=1400*(1-p)+300;
   (function f(t){const k=Math.min(1,(t-t0)/d);setProg(p+(1-p)*k);if(k<1)requestAnimationFrame(f);else finish()})(t0)}
 $('#revbtn').onclick=()=>auto(prog);
-$('#ics').onclick=function(){const z=x=>x.toISOString().replace(/[-:]|\.\d+/g,'');
-  const e=new Date(`${settings.date}T${settings.ceremonyEnd}:00+05:30`);
-  this.href='data:text/calendar;charset=utf8,'+encodeURIComponent(`BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nSUMMARY:${settings.one} weds ${settings.two}\nDTSTART:${z(WEDDING)}\nDTEND:${z(e)}\nLOCATION:${settings.venue}\nEND:VEVENT\nEND:VCALENDAR`)};
 
 /* ---------- countdown ---------- */
 const pad=n=>String(n).padStart(2,'0'),last={};
@@ -439,7 +445,7 @@ EVENTS.forEach(([n,img,date,time,v1,v2,q],i)=>{
   <div class="date">${date}</div><div class="tm">${time}</div><div class="lb">Venue</div>
   <div class="vn">${v1}<i>${v2}</i></div>
   <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}">Get directions</a></div>`;
-  loadImage(e.querySelector('img'),'art/'+img+'.png');
+  loadImage(e.querySelector('img'),'art/'+img+'.webp');
   cel.appendChild(e);scratchify(e.querySelector('.date'));
 });
 function scratchify(box){
@@ -472,7 +478,7 @@ $('#send').onclick=()=>{
 const gs=$('#gs');
 PHOTOS.forEach(p=>{
   const d=el('div','ph'),img=el('img');
-  img.alt='';img.loading='lazy';img.decoding='async';img.src=p;
+  img.alt=`${settings.one} and ${settings.two}`;img.loading='lazy';img.decoding='async';img.src=p;
   d.appendChild(img);gs.appendChild(d);
 });
 let dsx=null,dsl=0;
